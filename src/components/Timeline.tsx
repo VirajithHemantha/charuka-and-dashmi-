@@ -1,65 +1,104 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Heart, Sparkles, Car } from 'lucide-react';
+import { CalendarHeart, Clock, MapPin } from 'lucide-react';
 import { WEDDING } from '../weddingConfig';
 
-const icons = [Heart, Sparkles, Car];
-const events = WEDDING.schedule.map((item, i) => ({ ...item, icon: icons[i % icons.length] }));
+const GOLD = '#A68846';
+const GOLD_DEEP = '#91763A';
 
+// Page 4 — date, wedding timeline and venue inside an arch card.
 export const Timeline: React.FC = () => {
+  const { weekday, day, month, year } = WEDDING.dateParts;
+
   return (
-    <section aria-label="Wedding Timeline" id="timeline" className="relative min-h-[100dvh] w-full flex items-center justify-center py-12 px-4 sm:px-6 bg-transparent">
-      
-      {/* Soft gradient overlay to gently soften the background behind the timeline without a hard box */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/40 to-transparent pointer-events-none" />
+    <section
+      id="timeline"
+      aria-label="Wedding timeline"
+      className="relative min-h-[100dvh] w-full flex items-center justify-center px-4 py-16 bg-transparent"
+    >
+      <motion.div
+        className="relative w-full max-w-md rounded-t-full bg-white/65 backdrop-blur-md border border-white/80 shadow-[0_20px_60px_rgba(145,118,58,0.15)] p-3"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1 }}
+      >
+        {/* Inner arch outline */}
+        <div className="rounded-t-full border px-6 sm:px-8 pt-20 sm:pt-24 pb-10 text-center" style={{ borderColor: `${GOLD}40` }}>
+          {/* Date */}
+          <CalendarHeart className="w-11 h-11 mx-auto" strokeWidth={1.4} style={{ color: GOLD_DEEP }} />
+          <p className="font-sans uppercase tracking-[0.35em] text-xs sm:text-sm mt-4 font-medium" style={{ color: GOLD }}>
+            {weekday}
+          </p>
+          <p className="font-serif text-6xl font-medium mt-3 leading-none" style={{ color: GOLD_DEEP }}>{day}</p>
+          <p className="font-serif uppercase tracking-[0.3em] text-base mt-3" style={{ color: GOLD_DEEP }}>
+            {month} {year}
+          </p>
 
-      <div className="w-full max-w-3xl relative z-10 bg-white/50 backdrop-blur-md rounded-[3rem] border border-[#A68846]/20 shadow-[0_20px_50px_rgba(0,0,0,0.05)] p-6 sm:p-12 my-10">
-        <div className="text-center mb-10">
-          <h2 className="text-5xl sm:text-6xl font-display text-[#91763A] tracking-tight drop-shadow-sm" style={{ textShadow: "0 2px 10px rgba(255,255,255,0.9)" }}>Timeline</h2>
-          <div className="flex items-center justify-center mt-4 opacity-70" aria-hidden="true">
-            <div className="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-[#A68846]" />
-            <svg width="9" height="9" viewBox="0 0 9 9" fill="none" className="mx-4">
-              <polygon points="4.5,0 9,4.5 4.5,9 0,4.5" fill="#A68846" fillOpacity="0.85" />
-            </svg>
-            <div className="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-[#A68846]" />
-          </div>
-        </div>
+          {/* Timeline */}
+          <h2 className="font-display text-5xl sm:text-6xl mt-12 mb-8 tracking-normal" style={{ color: GOLD_DEEP }}>
+            Wedding Timeline
+          </h2>
 
-        <div className="relative">
-          {/* Vertical Line */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-[#A68846]/60 to-transparent" />
-
-          <div className="space-y-8 sm:space-y-10">
-            {events.map((event, index) => (
-              <motion.div
-                key={event.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+          <ol className="relative text-left">
+            <div
+              aria-hidden="true"
+              className="absolute left-[22px] top-6 bottom-6 w-px"
+              style={{ background: `${GOLD}66` }}
+            />
+            {WEDDING.schedule.map((item, i) => (
+              <motion.li
+                key={item.title}
+                className="relative flex items-center gap-4 sm:gap-5 py-4"
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className={`flex flex-col md:flex-row items-center gap-2 sm:gap-6 ${
-                  index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                }`}
+                transition={{ duration: 0.5, delay: i * 0.12 }}
               >
-                {/* Time */}
-                <div className={`flex-1 w-full text-center ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'} pt-1 md:pt-0`}>
-                  <span className="text-3xl sm:text-4xl font-serif text-[#91763A] font-medium" style={{ textShadow: "0 0 15px rgba(255,255,255,1), 0 0 8px rgba(255,255,255,0.9)" }}>{event.time}</span>
+                <span
+                  className="relative z-10 shrink-0 w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-md border"
+                  style={{ borderColor: `${GOLD}40` }}
+                >
+                  <Clock className="w-5 h-5" strokeWidth={1.6} style={{ color: GOLD_DEEP }} />
+                </span>
+                <div
+                  className="flex-1 flex items-center justify-between gap-3 border-b pb-4 pt-1"
+                  style={{ borderColor: `${GOLD}33` }}
+                >
+                  <span className="font-sans uppercase tracking-[0.2em] text-xs sm:text-sm font-medium text-[#4a3f26]">
+                    {item.title}
+                  </span>
+                  <span className="font-serif text-lg sm:text-xl whitespace-nowrap" style={{ color: GOLD_DEEP }}>
+                    {item.time}
+                  </span>
                 </div>
-
-                {/* Icon Node */}
-                <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white backdrop-blur-md border border-[#A68846]/50 flex items-center justify-center shadow-lg transform transition-transform hover:scale-110">
-                  <event.icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#A68846]" />
-                </div>
-
-                {/* Content */}
-                <div className={`flex-1 w-full text-center ${index % 2 === 0 ? 'md:text-left' : 'md:text-right'} pb-2 md:pb-0`}>
-                  <h4 className="text-xl sm:text-2xl font-serif text-[#876A2E] font-semibold leading-tight" style={{ textShadow: "0 0 15px rgba(255,255,255,1), 0 0 8px rgba(255,255,255,0.9)" }}>{event.title}</h4>
-                </div>
-              </motion.div>
+              </motion.li>
             ))}
+          </ol>
+
+          {/* Venue */}
+          <div className="mt-12">
+            <MapPin className="w-9 h-9 mx-auto" strokeWidth={1.4} style={{ color: GOLD_DEEP }} />
+            <p className="font-serif text-2xl sm:text-3xl mt-3" style={{ color: GOLD_DEEP }}>{WEDDING.venue.hall}</p>
+            <p className="font-sans uppercase tracking-[0.25em] text-xs mt-2 font-medium" style={{ color: GOLD }}>
+              {WEDDING.venue.hotel}
+            </p>
+            <p className="font-sans uppercase tracking-[0.25em] text-[10px] sm:text-xs mt-1" style={{ color: GOLD }}>
+              {WEDDING.venue.address}
+            </p>
+            <a
+              href={WEDDING.venue.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex items-center justify-center gap-3 w-full max-w-xs px-8 py-4 rounded-full text-white font-sans uppercase tracking-[0.3em] text-xs font-semibold shadow-[0_8px_20px_rgba(145,118,58,0.35)] hover:opacity-90 active:scale-[0.98] transition"
+              style={{ background: `linear-gradient(135deg, ${GOLD_DEEP} 0%, #B8942A 100%)` }}
+            >
+              <MapPin className="w-4 h-4" />
+              Live Location
+            </a>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

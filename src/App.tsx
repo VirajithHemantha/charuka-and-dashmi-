@@ -4,10 +4,9 @@ import { Music, Music2, Volume2, VolumeX } from 'lucide-react';
 import { FloatingPetals } from './components/FloatingPetals';
 
 import { Countdown } from './components/Countdown';
-import { Celebration } from './components/Celebration';
 import { NoteFromUs } from './components/NoteFromUs';
 import { Timeline } from './components/Timeline';
-import { Gallery } from './components/Gallery';
+import { InvitationCard } from './components/InvitationCard';
 import { RSVPForm } from './components/RSVPForm';
 import { WishesForm } from './components/WishesForm';
 import { WEDDING } from './weddingConfig';
@@ -120,25 +119,13 @@ function LandingPage() {
 
 
 
-            <HeroContent />
-
-            <Timeline />
-
-            <Gallery />
-
-            <Countdown targetDate={weddingDate} />
-
-            <Celebration />
-
-            <NoteFromUs />
-
-
-
-
-
-            <RSVPForm />
-
-            <WishesForm />
+            {/* 1 */}<HeroContent />
+            {/* 2 */}<InvitationCard />
+            {/* 3 */}<Countdown targetDate={weddingDate} />
+            {/* 4 */}<Timeline />
+            {/* 5 */}<NoteFromUs />
+            {/* 6 */}<RSVPForm />
+            {/* 7 */}<WishesForm />
 
             <Footer />
           </motion.main>

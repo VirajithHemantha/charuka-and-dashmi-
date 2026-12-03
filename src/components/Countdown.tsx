@@ -29,9 +29,9 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
   }, [targetDate]);
 
   return (
-    <section aria-label="Countdown" id="countdown" className="relative py-20 sm:py-28 px-6 overflow-hidden bg-transparent">
+    <section aria-label="Countdown" id="countdown" className="relative min-h-[100dvh] flex items-center justify-center py-20 sm:py-28 px-6 overflow-hidden bg-transparent">
 
-      <div className="relative z-10">
+      <div className="relative z-10 w-full">
         <div className="flex items-center justify-center mb-10 sm:mb-14" aria-hidden="true">
           <svg className="w-full max-w-[220px] sm:max-w-sm md:max-w-md" viewBox="0 0 220 24" preserveAspectRatio="xMidYMid meet" fill="none">
             <line x1="0" y1="12" x2="86" y2="12" stroke="#A0A0A0" strokeWidth="0.75" strokeOpacity="0.55" />

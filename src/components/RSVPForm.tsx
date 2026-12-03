@@ -65,8 +65,8 @@ export const RSVPForm: React.FC = () => {
           cursor: not-allowed;
         }
       `}} />
-      <section className="py-20 sm:py-28 px-6 bg-transparent text-[#91763A]">
-        <div className="mx-auto max-w-xl text-center">
+      <section className="min-h-[100dvh] flex items-center justify-center py-20 sm:py-28 px-6 bg-transparent text-[#91763A]">
+        <div className="mx-auto max-w-xl w-full text-center">
           <p className="text-[10px] font-extrabold uppercase tracking-[0.6em] mb-3 text-[#91763A] font-sans" style={{ textShadow: "0 0 15px rgba(255,255,255,1), 0 0 8px rgba(255,255,255,0.9)" }}>
             Kindly respond
           </p>

@@ -18,6 +18,7 @@ export const WEDDING = {
   ceremonyDateTime: '2027-01-20T09:45:00+05:30',
   dateLong: 'Wednesday, 20th of January 2027',
   dateShort: '20 . 01 . 2027',
+  dateParts: { weekday: 'Wednesday', day: '20', month: 'January', year: '2027' },
 
   schedule: [
     { time: '9.00 AM', title: 'Guest Arrival' },

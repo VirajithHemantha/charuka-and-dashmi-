@@ -4,7 +4,7 @@ import { WEDDING, COUPLE_NAMES } from '../weddingConfig';
 
 export const NoteFromUs: React.FC = () => {
   return (
-    <section aria-label="A note from us" id="note" className="relative py-24 sm:py-36 px-6 overflow-hidden bg-transparent text-[#9E7B22]">
+    <section aria-label="A note from us" id="note" className="relative min-h-[100dvh] flex items-center justify-center py-24 sm:py-36 px-6 overflow-hidden bg-transparent text-[#9E7B22]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(160,160,160,0.35), transparent)" }} aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-28" style={{ background: "linear-gradient(180deg, rgba(160,160,160,0.05) 0%, transparent 100%)" }} aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(160,160,160,0.25), transparent)" }} aria-hidden="true" />
@@ -16,7 +16,7 @@ export const NoteFromUs: React.FC = () => {
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] max-w-[1200px] opacity-[0.15] mix-blend-multiply pointer-events-none" 
       />
       
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto max-w-5xl w-full">
         <motion.div 
           className="text-center mb-12 sm:mb-14"
           initial={{ opacity: 0, y: 20 }}
@@ -61,18 +61,6 @@ export const NoteFromUs: React.FC = () => {
                 Join us as we celebrate love, laughter and the beginning of a beautiful journey together
               </span>
             </p>
-            <div className="mt-8 sm:mt-10">
-              <div className="flex items-center justify-center gap-3 mb-5" aria-hidden="true">
-                <div className="h-px w-12 sm:w-16" style={{ background: "linear-gradient(90deg, transparent, #A0A0A0cc)" }} />
-                <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
-                  <polygon points="4.5,0 9,4.5 4.5,9 0,4.5" fill="#A0A0A0" fillOpacity="0.85" />
-                </svg>
-                <div className="h-px w-12 sm:w-16" style={{ background: "linear-gradient(270deg, transparent, #A0A0A0cc)" }} />
-              </div>
-              <p className="font-serif text-2xl sm:text-3xl" style={{ color: "#B8942A" }}>
-                {COUPLE_NAMES}
-              </p>
-            </div>
           </motion.div>
         </div>
       </div>
