@@ -30,7 +30,7 @@ Wishes are only stored in the sheet; they are not shown on the invitation.
 2. Replace the contents of `Code.gs` with [`google-apps-script/code.gs`](google-apps-script/code.gs) and save.
 3. (Optional) Run `setupSheets` once to create both tabs immediately.
 4. **Deploy → New deployment → Web app** — Execute as: **Me**, Who has access: **Anyone**.
-5. Copy the `/exec` URL and set it as `VITE_GOOGLE_SCRIPT_URL` in `.env` and in Vercel environment variables.
+5. The `/exec` URL is hard-coded in `src/googleSheets.ts` — update it there if you redeploy as a new deployment.
 6. Redeploy / restart the dev server.
 
 ## Development

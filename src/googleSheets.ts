@@ -2,17 +2,13 @@ export type SheetName = 'rsvp' | 'wishes';
 
 type SheetPayload = Record<string, string | number>;
 
-// Paste your deployed Apps Script Web App URL (ending in /exec) into VITE_GOOGLE_SCRIPT_URL
-// (in .env locally, and in Vercel → Project → Settings → Environment Variables).
-// The fallback below is used if the env variable is not set.
-const FALLBACK_SCRIPT_URL = '';
-
-const GOOGLE_SCRIPT_URL: string =
-  (import.meta.env.VITE_GOOGLE_SCRIPT_URL as string | undefined)?.trim() || FALLBACK_SCRIPT_URL;
+// Deployed Apps Script Web App (Charuka & Dashmi RSVP + Wishes sheet).
+const GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbz3sfS4_chmXIsdAleThPrAxpaJCJ-ax-OTeYQGwtAk7NlGQlR4JN418m2bcE5ubHXP/exec';
 
 export async function submitToGoogleSheet(sheet: SheetName, payload: SheetPayload): Promise<void> {
   if (!GOOGLE_SCRIPT_URL) {
-    throw new Error('Missing VITE_GOOGLE_SCRIPT_URL');
+    throw new Error('Missing GOOGLE_SCRIPT_URL');
   }
 
   const body = new URLSearchParams();
