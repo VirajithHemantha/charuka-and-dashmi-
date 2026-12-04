@@ -4,7 +4,7 @@ type SheetPayload = Record<string, string | number>;
 
 // Deployed Apps Script Web App (Charuka & Dashmi RSVP sheet).
 const GOOGLE_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbz3sfS4_chmXIsdAleThPrAxpaJCJ-ax-OTeYQGwtAk7NlGQlR4JN418m2bcE5ubHXP/exec';
+  'https://script.google.com/macros/s/AKfycbwGBam8Sgc9bMuki3wzRVgvGjehaIV6wnEwJkQY7PYKsYrLB3lVtbGMlzwoMmxs7q1i/exec';
 
 export async function submitToGoogleSheet(sheet: SheetName, payload: SheetPayload): Promise<void> {
   if (!GOOGLE_SCRIPT_URL) {

@@ -8,7 +8,7 @@
  *
  * Deploy: Deploy → New deployment → Web app
  *   Execute as: Me   |   Who has access: Anyone
- * Copy the /exec URL into VITE_GOOGLE_SCRIPT_URL.
+ * Then put the /exec URL in GOOGLE_SCRIPT_URL in src/googleSheets.ts.
  */
 
 const SPREADSHEET_ID = '1WQLs_D3HgtBs4bPxMjLnRFrx0JutDA4ORqAPQvKM6NM';
