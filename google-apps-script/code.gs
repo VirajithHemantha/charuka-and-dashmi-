@@ -1,9 +1,9 @@
 /**
- * Charuka & Dashmi Wedding — RSVP + Wishes → Google Sheets
+ * Charuka & Dashmi Wedding — RSVP → Google Sheets
  *
  * Spreadsheet: https://docs.google.com/spreadsheets/d/1WQLs_D3HgtBs4bPxMjLnRFrx0JutDA4ORqAPQvKM6NM
  *
- * Each form writes to its own tab. Tabs and header rows are created automatically
+ * RSVPs are written to the "RSVP" tab. The tab and header row are created automatically
  * on the first submission (or run setupSheets() once from the editor).
  *
  * Deploy: Deploy → New deployment → Web app
@@ -26,17 +26,6 @@ const SHEETS = {
       clean(p.submittedAt),
     ],
   },
-  wishes: {
-    name: 'Wishes',
-    headers: ['Timestamp', 'Name', 'Wish / Message', 'Invited As', 'Submitted At (ISO)'],
-    row: (p) => [
-      new Date(),
-      clean(p.name),
-      clean(p.message),
-      clean(p.invitedAs),
-      clean(p.submittedAt),
-    ],
-  },
 };
 
 function doPost(e) {
@@ -46,7 +35,7 @@ function doPost(e) {
     const key = String((e && e.parameter && e.parameter.sheet) || '').toLowerCase();
     const config = SHEETS[key];
     if (!config) {
-      return json({ ok: false, error: 'Invalid sheet. Use "rsvp" or "wishes".' });
+      return json({ ok: false, error: 'Invalid sheet. Use "rsvp".' });
     }
 
     const payload = JSON.parse((e && e.parameter && e.parameter.payload) || '{}');
@@ -65,7 +54,7 @@ function doGet() {
   return json({ ok: true, service: 'charuka-dashmi-wedding', time: new Date().toISOString() });
 }
 
-/** Optional: run once from the Apps Script editor to create both tabs with headers. */
+/** Optional: run once from the Apps Script editor to create the RSVP tab with headers. */
 function setupSheets() {
   Object.keys(SHEETS).forEach((key) => getOrCreateSheet(SHEETS[key]));
 }

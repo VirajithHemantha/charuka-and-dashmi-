@@ -1,8 +1,8 @@
-export type SheetName = 'rsvp' | 'wishes';
+export type SheetName = 'rsvp';
 
 type SheetPayload = Record<string, string | number>;
 
-// Deployed Apps Script Web App (Charuka & Dashmi RSVP + Wishes sheet).
+// Deployed Apps Script Web App (Charuka & Dashmi RSVP sheet).
 const GOOGLE_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbz3sfS4_chmXIsdAleThPrAxpaJCJ-ax-OTeYQGwtAk7NlGQlR4JN418m2bcE5ubHXP/exec';
 
