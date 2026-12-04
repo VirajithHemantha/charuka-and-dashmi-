@@ -8,7 +8,6 @@ import { NoteFromUs } from './components/NoteFromUs';
 import { Timeline } from './components/Timeline';
 import { InvitationCard } from './components/InvitationCard';
 import { RSVPForm } from './components/RSVPForm';
-import { WishesForm } from './components/WishesForm';
 import { WEDDING } from './weddingConfig';
 import { Footer } from './components/Footer';
 import { IntroVideo } from './components/IntroVideo';
@@ -125,7 +124,6 @@ function LandingPage() {
             {/* 4 */}<Timeline />
             {/* 5 */}<NoteFromUs />
             {/* 6 */}<RSVPForm />
-            {/* 7 */}<WishesForm />
 
             <Footer />
           </motion.main>
